@@ -129,14 +129,13 @@ final class H264Encoder {
 
         if isKeyframe, let description = CMSampleBufferGetFormatDescription(sampleBuffer) {
             var count = 0
-            var nalLength = 0
             let status = CMVideoFormatDescriptionGetH264ParameterSetAtIndex(
                 description,
                 parameterSetIndex: 0,
                 parameterSetPointerOut: nil,
                 parameterSetSizeOut: nil,
                 parameterSetCountOut: &count,
-                nalUnitHeaderLengthOut: &nalLength
+                nalUnitHeaderLengthOut: nil
             )
             if status == noErr {
                 for index in 0..<count {
